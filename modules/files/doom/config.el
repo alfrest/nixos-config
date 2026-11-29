@@ -56,6 +56,11 @@
 (with-eval-after-load 'tramp
   (add-to-list 'tramp-remote-path 'tramp-own-remote-path))
 
+;; Ctrl-Backspace is a true alias for C-w: word delete in insert/minibuffer
+;; prompts, kill-region in Emacs state, window prefix in normal state. The
+;; translation map runs before state and mode maps, so nothing shadows it.
+(define-key key-translation-map (kbd "C-<backspace>") (kbd "C-w"))
+
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
 ;; `with-eval-after-load' block, otherwise Doom's defaults may override your
