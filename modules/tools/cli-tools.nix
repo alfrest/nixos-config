@@ -12,6 +12,7 @@
         fzf
         nodejs
         nixd
+        net-tools
         ripgrep
         rustc
         cargo
