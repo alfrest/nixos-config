@@ -11,7 +11,7 @@
 
         ignores = [ ".projectile" ];
 
-        # Home Manager 26.05: single `settings` attrset; dotted keys are INI sections.
+        # Single `settings` attrset; dotted keys are INI sections.
         settings = {
           user = {
             name = "alfrest";

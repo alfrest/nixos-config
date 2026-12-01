@@ -2,9 +2,10 @@
   description = "NixOS configurations for multiple hosts (srv, vm, dsk) using the dendritic pattern with flake-parts";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
-    # Second nixpkgs used only for fast-moving packages; modules see it as `pkgs-unstable`.
+    # Second nixpkgs, wired for future fast-moving packages; modules see it as
+    # `pkgs-unstable`, but nothing uses it right now.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -12,7 +13,7 @@
 
     # Must track the same release as nixpkgs.
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -27,8 +28,11 @@
     # GTK/Qt theming, fonts, icons and cursor from one base16 palette. The
     # release branch must match nixpkgs and home-manager (Stylix warns
     # otherwise); the enabled targets are listed in modules/desktop/stylix.nix.
+    #
+    # Pinned to master (already declared release 26.11) because
+    # `release-26.11` does not exist yet; switch to that branch when it does.
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/3482216365d1a373c31b5d500a8671ff78f66a10";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

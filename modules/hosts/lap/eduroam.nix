@@ -16,7 +16,7 @@
     let
       cat-installer = pkgs.fetchurl {
         url = "https://cat.eduroam.org/user/API.php?action=downloadInstaller&device=linux&profile=1338";
-        sha256 = "FWSqG5T7FBsH85b2w5P6N8c3eIzNQ68TJ6z2X76Cy1k=";
+        sha256 = "Vih6gubusTjHEa8YrYwCkXKilbk1VFhXi4JEfLHhIn4=";
       };
 
       extract-ca = pkgs.writeText "extract-eduroam-ca.py" ''

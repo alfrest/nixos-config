@@ -1,6 +1,6 @@
 # Wayland prerequisites. This starts nothing; greetd launches the session.
 #
-# `hardware.graphics.enable` is the 26.05 name (`hardware.opengl` is gone).
+# `hardware.graphics.enable` (`hardware.opengl` is gone).
 # Do not add `services.xserver`: niri is not an X11, and a second display stack
 # can steal the TTY. X11 apps go through xwayland-satellite (installed by the
 # niri module).

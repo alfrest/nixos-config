@@ -4,7 +4,7 @@
 
 {
   flake.nixosModules.cli-tools =
-    { pkgs, pkgs-unstable, ... }:
+    { pkgs, ... }:
     {
       home-manager.users.alfrest.home.packages = with pkgs; [
         cmake
@@ -18,7 +18,7 @@
         unzip
         yazi
         zoxide
-        pkgs-unstable.opencode
+        opencode
       ];
     };
 }

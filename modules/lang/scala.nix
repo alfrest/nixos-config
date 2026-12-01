@@ -1,12 +1,12 @@
-# Scala toolchain for the alfrest user; unstable for freshness. Metals is the
-# LSP and coursier the launcher.
+# Scala toolchain for the alfrest user. Metals is the LSP and coursier the
+# launcher.
 { ... }:
 
 {
   flake.nixosModules.scala =
-    { pkgs-unstable, ... }:
+    { pkgs, ... }:
     {
-      home-manager.users.alfrest.home.packages = with pkgs-unstable; [
+      home-manager.users.alfrest.home.packages = with pkgs; [
         scala
         metals
         coursier

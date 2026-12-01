@@ -8,18 +8,20 @@
 
 {
   flake.nixosModules.apps =
-    { pkgs, pkgs-unstable, zen-browser, ... }:
+    { pkgs, zen-browser, ... }:
     {
       # Spotify and Discord are unfree. Named allow-list rather than a
       # predicate so it merges with the predicate other modules (e.g.
-      # `nvidia`) set.
+      # `nvidia`) set. Discord's FHS wrapper also checks the inner derivation,
+      # whose pname is `discord-unwrapped`.
       nixpkgs.config.allowUnfreePackages = [
         "spotify"
         "discord"
+        "discord-unwrapped"
       ];
 
       home-manager.users.alfrest.home.packages = with pkgs; [
-        pkgs-unstable.brave
+        brave
         chromium
         zen-browser
         playerctl
