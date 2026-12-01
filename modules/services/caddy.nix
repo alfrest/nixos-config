@@ -8,10 +8,11 @@
 
       # Stock Caddy has no third-party modules; the Cloudflare DNS provider is
       # required for the DNS-01 challenge that issues public certificates of
-      # every virtual host below.
+      # every virtual host below. The hash covers Caddy's own source, so it has
+      # to be re-pinned on every nixpkgs bump that changes Caddy's version.
       caddy-cloudflare = pkgs.caddy.withPlugins {
         plugins = [ "github.com/caddy-dns/cloudflare@v0.2.4" ];
-        hash = "sha256-tubXIDCJnO2mvdnPlZclwDhNGaeeYLSt7lnni3+pXDo=";
+        hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
       };
     in
     {
