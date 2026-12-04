@@ -28,11 +28,8 @@
     # GTK/Qt theming, fonts, icons and cursor from one base16 palette. The
     # release branch must match nixpkgs and home-manager (Stylix warns
     # otherwise); the enabled targets are listed in modules/desktop/stylix.nix.
-    #
-    # Pinned to master (already declared release 26.11) because
-    # `release-26.11` does not exist yet; switch to that branch when it does.
     stylix = {
-      url = "github:nix-community/stylix/3482216365d1a373c31b5d500a8671ff78f66a10";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
