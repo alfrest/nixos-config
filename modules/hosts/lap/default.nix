@@ -45,6 +45,7 @@ in
       self.nixosModules.games
       self.nixosModules.musescore
       self.nixosModules.steam
+      self.nixosModules.tuxguitar
       self.nixosModules.ulx3s
       self.nixosModules.wireshark
     ];
