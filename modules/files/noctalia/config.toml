@@ -23,7 +23,7 @@ polkit_agent = true
 
 [theme]
 source = "community"
-community_palette = "Kanagawa Dragon"
+community_palette = "ADW"
 
 [wallpaper]
 directory = "@WALLPAPER_DIR@"
