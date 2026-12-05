@@ -8,7 +8,7 @@
     {
       imports = [
         self.nixosModules.graphics
-        self.nixosModules.stylix
+        self.nixosModules.theming
         self.nixosModules.niri
         self.nixosModules.noctalia
         self.nixosModules.greetd

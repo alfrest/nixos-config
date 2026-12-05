@@ -29,14 +29,12 @@
 ;; refresh your font settings. If Emacs still can't find your font, it likely
 ;; wasn't installed correctly. Font issues are rarely Doom issues!
 
-;; Stylix installs the patched JetBrains Mono; using it for symbols too keeps
-;; Emacs on a font that is actually present (its default is Symbola).
+;; The desktop theming module installs the patched JetBrains Mono; using it for
+;; symbols too keeps Emacs on a font that is actually present (its default is
+;; Symbola).
 (setq doom-font (font-spec :family "JetBrainsMono Nerd Font Mono" :size 22)
       doom-symbol-font (font-spec :family "JetBrainsMono Nerd Font Mono"))
 
-;; The Dragon variant carries the same palette as Stylix's `kanagawa-dragon'
-;; base16 scheme, so Emacs matches the rest of the desktop. Doom does not bundle
-;; it; the MELPA package is declared in packages.el.
 (setq doom-theme 'kanagawa-dragon)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line

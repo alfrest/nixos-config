@@ -21,10 +21,9 @@ Keep the `;;; $DOOMDIR/...` headers and the `lexical-binding` cookie.
 
 `modules/tools/emacs.nix` supplies the `emacs` binary, aspell plus its
 dictionary, `nerd-fonts.symbols-only`, the user daemon unit (gated on
-`~/.config/emacs/early-init.el` existing) and `EMACS_SOCKET_NAME`. Stylix
-provides the patched JetBrains Mono and the palette. The theme in `config.el`
-(`kanagawa-dragon`) is chosen to match that palette and its hash is allowlisted
-in `custom.el`; change the two together.
+`~/.config/emacs/early-init.el` existing) and `EMACS_SOCKET_NAME`. The desktop
+theming module provides the patched JetBrains Mono. The `kanagawa-dragon` theme
+is local to Doom; its hash is allowlisted in `custom.el`.
 
 ## Verify
 
