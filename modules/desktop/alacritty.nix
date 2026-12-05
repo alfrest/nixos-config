@@ -40,7 +40,7 @@
               family = "JetBrains Mono Nerd Font Mono";
               style = "Italic";
             };
-            size = 12;
+            size = 11;
           };
         };
       };
