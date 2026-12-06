@@ -4,6 +4,7 @@ Status: **srv added** (2026-10-29): `secrets/srv.yaml` holds `smb-pass` and
 `webdav-pass`, encrypted to srv only; `caddy.nix` (`modules/services/caddy.nix`)
 expects `cloudflare-api-token` there too. `opencode-api-key` (Open WebUI) still
 has to be added there on srv, see `modules/system/open-webui.nix`.
+`modules/services/searxng.nix` also expects `searxng-secret-key` there.
 `secrets/common.yaml` holds `webdav-pass` for the client hosts (`vm`, `dsk`,
 `lap`), which mount srv's WebDAV share.
 Scope: every host built from this flake (`vm`, `dsk`, `srv`, `lap`)

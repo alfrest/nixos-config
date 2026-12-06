@@ -21,8 +21,8 @@
         restartUnits = [ "open-webui.service" ];
       };
 
-      # The connection can also be changed in the web UI, where it is persisted
-      # in `stateDir`; these values only seed a fresh database.
+      # These settings can also be changed in the web UI, where they persist in
+      # `stateDir`; these values only seed a fresh database.
       services.open-webui = {
         enable = true;
         host = "127.0.0.1";
@@ -35,6 +35,13 @@
           OPENAI_API_BASE_URL = "https://opencode.ai/zen/go/v1";
           OPENAI_API_BASE_URLS = "https://opencode.ai/zen/go/v1";
           ENABLE_OLLAMA_API = "False";
+
+          ENABLE_WEB_SEARCH = "True";
+          WEB_SEARCH_ENGINE = "searxng";
+          SEARXNG_QUERY_URL = "http://127.0.0.1:8888/search";
+          SEARXNG_LANGUAGE = "all";
+          WEB_SEARCH_RESULT_COUNT = "5";
+          WEB_SEARCH_CONCURRENT_REQUESTS = "1";
         };
       };
     };
