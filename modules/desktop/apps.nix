@@ -26,19 +26,37 @@
         "code"
       ];
 
-      home-manager.users.alfrest.home.packages = with pkgs; [
-        brave
-        chromium
-        zen-browser
-        playerctl
-        spotify
-        discord
-        nautilus
-        mpv
-        papers
-        loupe
-        qbittorrent
-        vscode-fhs
-      ];
+      home-manager.users.alfrest = {
+        home.packages = with pkgs; [
+          brave
+          chromium
+          zen-browser
+          playerctl
+          spotify
+          discord
+          nautilus
+          mpv
+          papers
+          loupe
+          qbittorrent
+          vscode-fhs
+        ];
+
+        # The flake's package ships `zen-beta.desktop`; Brave is not listed,
+        # so these associations decide which browser opens links and HTML.
+        xdg.mimeApps = {
+          enable = true;
+          defaultApplications = {
+            "text/html" = "zen-beta.desktop";
+            "application/xhtml+xml" = "zen-beta.desktop";
+            "x-scheme-handler/http" = "zen-beta.desktop";
+            "x-scheme-handler/https" = "zen-beta.desktop";
+            "x-scheme-handler/about" = "zen-beta.desktop";
+            "x-scheme-handler/chrome" = "zen-beta.desktop";
+          };
+        };
+
+        home.sessionVariables.BROWSER = "zen-beta";
+      };
     };
 }
