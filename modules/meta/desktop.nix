@@ -13,6 +13,7 @@
         self.nixosModules.noctalia
         self.nixosModules.greetd
         self.nixosModules.audio
+        self.nixosModules.gvfs
         self.nixosModules.nix-ld-gui
 
         self.nixosModules.alacritty
