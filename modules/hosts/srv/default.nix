@@ -37,6 +37,7 @@ in
       self.nixosModules.state-backup
       self.nixosModules.immich
       self.nixosModules.open-webui
+      self.nixosModules.librechat
       self.nixosModules.searxng
       self.nixosModules.samba
       self.nixosModules.webdav

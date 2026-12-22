@@ -5,6 +5,7 @@ Status: **srv added** (2026-10-29): `secrets/srv.yaml` holds `smb-pass` and
 expects `cloudflare-api-token` there too. `opencode-api-key` (Open WebUI) still
 has to be added there on srv, see `modules/system/open-webui.nix`.
 `modules/services/searxng.nix` also expects `searxng-secret-key` there.
+`secrets/srv-librechat.yaml` holds the LibreChat runtime keys, also srv only.
 `secrets/common.yaml` holds `webdav-pass` for the client hosts (`vm`, `dsk`,
 `lap`), which mount srv's WebDAV share.
 Scope: every host built from this flake (`vm`, `dsk`, `srv`, `lap`)
@@ -42,6 +43,7 @@ explicitly, so the recipient set is visible at the declaration site.
 secrets/common.yaml             # encrypted; shared by all hosts
 secrets/vm.yaml                 # encrypted; vm only
 secrets/srv.yaml                # encrypted; srv only (created when srv exists)
+secrets/srv-librechat.yaml      # encrypted; srv only (LibreChat runtime keys)
 modules/system/secrets.nix      # sops-nix wiring, no secret material
 ```
 

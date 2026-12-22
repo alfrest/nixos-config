@@ -56,6 +56,11 @@ creation_rules:
     age:
       - *srv
 
+  # srv: LibreChat runtime keys.
+  - path_regex: secrets/srv-librechat\.yaml$
+    age:
+      - *srv
+
   # lap: machine-only secrets (eduroam credentials).
   - path_regex: secrets/lap\.yaml$
     age:

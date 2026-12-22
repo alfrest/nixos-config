@@ -49,6 +49,10 @@
             reverse_proxy 127.0.0.1:8787
           '';
 
+          "chat2.${domain}".extraConfig = ''
+            reverse_proxy 127.0.0.1:3080
+          '';
+
           "webdav.${domain}".extraConfig = ''
             reverse_proxy 127.0.0.1:5001
           '';
