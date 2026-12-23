@@ -2,11 +2,11 @@
 
 {
   flake.nixosModules.librechat =
-    { config, ... }:
+    { config, pkgs, ... }:
     {
-      # MongoDB is SSPL-licensed; whitelist only that package instead of
-      # enabling `allowUnfree` for the host.
-      nixpkgs.config.allowUnfreePackages = [ "mongodb" ];
+      # MongoDB is SSPL-licensed; whitelist only the prebuilt package instead
+      # of enabling `allowUnfree` for the host.
+      nixpkgs.config.allowUnfreePackages = [ "mongodb-ce" ];
 
       sops.secrets."librechat-creds-key" = {
         sopsFile = ../../secrets/srv-librechat.yaml;
@@ -39,6 +39,8 @@
         '';
         restartUnits = [ "librechat.service" ];
       };
+
+      services.mongodb.package = pkgs.mongodb-ce;
 
       services.librechat = {
         enable = true;
